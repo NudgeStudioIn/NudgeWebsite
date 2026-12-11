@@ -1,0 +1,95 @@
+.section {
+  position: relative;
+  background: var(--navy);
+  color: var(--paper);
+  padding: clamp(5rem, 13vh, 10rem) var(--gutter) clamp(2.75rem, 5vh, 4rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(246, 247, 248, 0.5);
+  margin-bottom: clamp(1.75rem, 4vh, 3rem);
+}
+
+.title {
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+  max-width: 15ch;
+  color: var(--paper);
+}
+
+.dot {
+  color: var(--amber);
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(2.5rem, 5vh, 4rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  text-decoration: none;
+  border-bottom: 2px solid rgba(246, 247, 248, 0.25);
+  padding-bottom: 0.35rem;
+  transition: border-color 0.25s;
+}
+
+.email:hover {
+  border-color: var(--sky);
+}
+
+.arrow {
+  color: var(--sky);
+  font-weight: 700;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: clamp(4rem, 9vh, 7rem);
+  padding-top: clamp(1.5rem, 3vh, 2.25rem);
+  border-top: 1px solid rgba(246, 247, 248, 0.16);
+}
+
+.location,
+.socialLink {
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.location {
+  font-weight: 500;
+  color: rgba(246, 247, 248, 0.5);
+}
+
+.social {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+
+.socialLink {
+  font-weight: 600;
+  color: rgba(246, 247, 248, 0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.socialLink:hover {
+  color: var(--paper);
+}

@@ -1,0 +1,150 @@
+.drain {
+  position: relative;
+  z-index: 1;
+  height: 105vh;
+  background: linear-gradient(
+    to bottom,
+    #10236a 0%,
+    #14267a 18%,
+    #26379c 36%,
+    #5163b8 56%,
+    #9aa6dc 74%,
+    #d8def0 88%,
+    #f6f7f8 100%
+  );
+}
+
+.root {
+  position: relative;
+  height: 320vh;
+  background: var(--paper);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* The blue "bottle" that floods in from the left (below the 80px header). */
+.flood {
+  position: absolute;
+  left: 0;
+  top: 80px;
+  height: calc(100% - 80px);
+  width: 0;
+  z-index: 2;
+  will-change: width;
+}
+
+.line {
+  position: absolute;
+  left: 4.5vw;
+  margin: 0;
+  z-index: 3;
+  font-size: clamp(1.8rem, 11.2vh, 7.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+  transform-origin: left center;
+  will-change: transform;
+  opacity: 0;
+}
+
+.copy {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(66vw, 900px);
+  text-align: center;
+  z-index: 4;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.lead,
+.body {
+  font-size: clamp(1.25rem, 1.6vw, 1.6rem);
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.lead {
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1.35rem;
+}
+
+.body {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.stats {
+  display: inline-flex;
+  margin: clamp(2rem, 4vh, 3.25rem) 0 0;
+  text-align: left;
+}
+
+.stat {
+  display: flex;
+  /* Value is visually first; the label leads in the DOM for screen readers (dt → dd). */
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  padding: 0 clamp(1.5rem, 2.5vw, 2.5rem);
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat:first-child {
+  padding-left: 0;
+}
+
+.stat:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+.statValue {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.7vw, 2.9rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.statLabel {
+  font-size: 0.74rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 500;
+}
+
+.hint {
+  position: absolute;
+  bottom: 2.2rem;
+  right: 4.5vw;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(39, 39, 39, 0.4);
+  font-weight: 500;
+}
+
+.hintRule {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: rgba(39, 39, 39, 0.35);
+}

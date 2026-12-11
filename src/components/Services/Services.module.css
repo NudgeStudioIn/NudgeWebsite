@@ -1,0 +1,219 @@
+.section {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  padding: clamp(5rem, 11vh, 9rem) var(--gutter) clamp(6rem, 13vh, 10rem) var(--rail-gutter);
+  overflow: hidden;
+}
+
+/* Rail continues down from the Work section. */
+.rail {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--rail-width);
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.railTrack,
+.railFill {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.railTrack {
+  background: rgba(67, 146, 241, 0.16);
+}
+
+.railFill {
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  background: var(--sky);
+  box-shadow: 0 0 14px rgba(67, 146, 241, 0.55);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+}
+
+/* Left: pinned headline. The counter sits outside the measured height so the
+   column's bottom lines up with the last word of the headline. */
+.intro {
+  position: sticky;
+  top: clamp(3rem, 12vh, 7rem);
+}
+
+.title {
+  font-size: clamp(2.4rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin: 0;
+  color: var(--ink);
+}
+
+.dot {
+  color: var(--sky);
+}
+
+.counter {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 320px;
+  width: 100%;
+}
+
+.counterText {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(39, 39, 39, 0.55);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 2px;
+  background: var(--rule);
+  position: relative;
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--sky);
+  transition: width 0.5s var(--ease-out-expo);
+}
+
+/* Right: the services, each nudged into place on hover. */
+.rows {
+  position: relative;
+  transform: translateY(clamp(0.7rem, 1.6vh, 1.2rem));
+}
+
+.tick {
+  position: absolute;
+  left: -1.75rem;
+  top: 0;
+  height: 3px;
+  width: 0;
+  background: var(--sky);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    width 0.4s var(--ease-overshoot),
+    opacity 0.3s,
+    top 0.45s var(--ease-out-expo);
+  z-index: 3;
+}
+
+.node {
+  position: absolute;
+  left: -1.75rem;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sky);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  box-shadow: 0 0 0 5px rgba(67, 146, 241, 0.18);
+  transition:
+    top 0.45s var(--ease-out-expo),
+    transform 0.35s var(--ease-overshoot),
+    opacity 0.3s;
+  z-index: 4;
+}
+
+.rows[data-has-active] .tick {
+  opacity: 1;
+  width: 1.4rem;
+}
+
+.rows[data-has-active] .node {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.service {
+  position: relative;
+  padding: clamp(0.7rem, 1.6vh, 1.2rem) 0;
+  cursor: default;
+}
+
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  transition: transform 0.55s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.num {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(39, 39, 39, 0.28);
+  transition: color 0.3s;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: rgba(39, 39, 39, 0.28);
+  transition: color 0.35s;
+}
+
+/* Height is tweened from script. */
+.desc {
+  overflow: hidden;
+  height: 0;
+  padding-left: calc(0.7rem + 2.4ch);
+  width: min(46ch, 100%);
+}
+
+.descText {
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(39, 39, 39, 0.62);
+  margin: 0.85rem 0 0.25rem;
+  text-wrap: pretty;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.service[data-active] .nameRow {
+  transform: translateX(22px);
+}
+
+.service[data-active] .name {
+  color: var(--ink);
+}
+
+.service[data-active] .num {
+  color: var(--sky);
+}
+
+.service[data-active] .descText {
+  opacity: 1;
+}

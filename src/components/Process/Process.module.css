@@ -1,0 +1,149 @@
+.section {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-top: 1px solid var(--rule);
+  padding: clamp(5rem, 12vh, 9rem) var(--gutter);
+}
+
+.header {
+  margin-bottom: clamp(3.5rem, 8vh, 6rem);
+  max-width: 32ch;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(39, 39, 39, 0.4);
+  margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+}
+
+.title {
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--ink);
+}
+
+.emphasis {
+  font-style: italic;
+  font-weight: 700;
+}
+
+.dot {
+  color: var(--sky);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  align-items: end;
+  margin-bottom: clamp(1.75rem, 3.5vh, 2.5rem);
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+}
+
+/* ── Horizontal spine + nodes ── */
+
+.spine {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 3.5vh, 2.5rem);
+}
+
+.railTrack,
+.railFill {
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+}
+
+.railTrack {
+  background: rgba(67, 146, 241, 0.2);
+  z-index: 0;
+}
+
+.railFill {
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: left center;
+  background: var(--sky);
+  box-shadow: 0 0 12px rgba(67, 146, 241, 0.5);
+  z-index: 1;
+}
+
+.nodeCell {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.node {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow:
+    0 0 0 5px rgba(67, 146, 241, 0.15),
+    0 0 0 10px var(--paper);
+}
+
+/* ── Step text ── */
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: start;
+}
+
+.step {
+  text-align: center;
+}
+
+.stepHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.stepNum {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--sky);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepName {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.stepDesc {
+  font-size: clamp(0.98rem, 1.1vw, 1.15rem);
+  line-height: 1.5;
+  margin: 0 auto;
+  color: rgba(39, 39, 39, 0.6);
+  max-width: 24ch;
+  text-wrap: pretty;
+}
