@@ -1,0 +1,43 @@
+:root {
+  --navy: #1c2585;
+  --navy-deep: #0b1a7a;
+  --ink: #272727;
+  --paper: #f6f7f8;
+  --amber: #ffb140;
+  --sky: #4392f1;
+  --rust: #6f1a07;
+
+  --ink-muted: rgba(39, 39, 39, 0.42);
+  --rule: rgba(39, 39, 39, 0.12);
+
+  --gutter: clamp(1.5rem, 5vw, 5rem);
+  /* Left padding that clears the vertical rail in Work / Services. */
+  --rail-gutter: clamp(5rem, 11vw, 8rem);
+  --rail-width: clamp(52px, 7vw, 104px);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-red-hat-display), "Red Hat Display", system-ui, sans-serif;
+  background: var(--paper);
+}
+
+img,
+video,
+svg {
+  display: block;
+}
